@@ -20,6 +20,25 @@ public class StompSubscribeTest {
 }
 ```
 
+### Sender:
+```java
+public class StompSenderTest {
+    @Test
+    public void testSend() throws Exception {
+        StompClientManager stompClientManager = new StompClientManager();
+        stompClientManager.connect("stomp://wangxin:wangxin@10.232.136.85:61613");
+        MessageProducer producer = stompClientManager.createProducer("/topic/logon3");
+
+        for (int i = 0; i < 100; i++) {
+            if (i > 5) {
+                StompTransaction tx = producer.begin();
+                Thread.sleep(1000);
+                tx.send(i + "风格的歌");
+                tx.abort();
+            } else {
+                producer.send(i + "大苏打");
+            }
+
             try {
               ReceiptFuture future = producer.sendW((i + "大苏打").getBytes("UTF-8"));
               future.await();
