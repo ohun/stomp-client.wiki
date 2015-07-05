@@ -26,7 +26,7 @@ public class StompSenderTest {
     @Test
     public void testSend() throws Exception {
         StompClientManager stompClientManager = new StompClientManager();
-        stompClientManager.connect("stomp://wangxin:wangxin@10.232.136.85:61613");
+        stompClientManager.connect("stomp://username:password@10.232.136.85:61613");
         MessageProducer producer = stompClientManager.createProducer("/topic/logon3");
 
         for (int i = 0; i < 100; i++) {
@@ -55,7 +55,7 @@ public class StompSenderTest {
 ```xml
 <bean id="stompClientManager" class="com.ohun.stomp.StompClientManager"
             init-method="start" destroy-method="stop">
-    <!--<property name="uri" value="stomp://wangxin:wangxin@10.232.136.85:61613"/>
+    <!--<property name="uri" value="stomp://username:password@10.232.136.85:61613"/>
            两种配置方式是一样的,看个人喜好-->
     <property name="config">
         <bean class="com.ohun.stomp.common.StompConfig">
